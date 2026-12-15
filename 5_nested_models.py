@@ -21,30 +21,20 @@ patient_dict = {'name': 'nitish', 'gender': 'male', 'age': 35, 'address': addres
 
 patient1 = Patient(**patient_dict)
 
-temp = patient1.model_dump(include=)
+# 1. Keep only these fields
+temp = patient1.model_dump(include={"name", "email"})
 
+# 2. Keep everything EXCEPT these
+temp = patient1.model_dump(exclude={"password"})
+
+# 3. Nested model — keep only part of the nested dict
+temp = patient1.model_dump(include={"contact_details": {"email"}})
+
+# 4. Just want everything? Drop the argument entirely
+temp = patient1.model_dump()
+
+print(temp)
 print(type(temp))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # Better organization of related data (e.g., vitals, address, insurance)
